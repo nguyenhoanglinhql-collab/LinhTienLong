@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Clone</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background-color: #f9f9f9; }
+
+    /* Header */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 56px;
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        z-index: 100;
+    }
+    .logo { font-size: 24px; color: #FF0000; font-weight: bold; display: flex; align-items: center; }
+    .logo i { margin-right: 5px; }
+    .search-bar { flex: 1; max-width: 600px; display: flex; margin: 0 20px; }
+    .search-bar input { flex: 1; padding: 6px 12px; border: 1px solid #ccc; border-radius: 2px 0 0 2px; outline: none; }
+    .search-bar button { padding: 6px 12px; border: 1px solid #ccc; border-left: none; background-color: #f8f8f8; border-radius: 0 2px 2px 0; cursor: pointer; }
+    .header-icons i { font-size: 20px; margin-left: 20px; cursor: pointer; }
+
+    /* Layout */
+    .container { display: flex; margin-top: 56px; }
+
+    /* Sidebar */
+    .sidebar {
+        width: 240px;
+        background-color: #fff;
+        height: calc(100vh - 56px);
+        padding-top: 10px;
+        box-shadow: 1px 0 2px rgba(0,0,0,0.1);
+        position: fixed;
+    }
+    .sidebar a {
+        display: flex;
+        align-items: center;
+        padding: 10px 20px;
+        text-decoration: none;
+        color: #000;
+        font-size: 14px;
+        border-radius: 0 25px 25px 0;
+        margin-bottom: 4px;
+        transition: background 0.2s;
+    }
+    .sidebar a:hover { background-color: #f2f2f2; }
+
+    /* Main content */
+    .main {
+        margin-left: 240px;
+        padding: 20px;
+        flex: 1;
+    }
+
+    /* Grid video */
+    .video-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: flex-start;
+    }
+    .video-card {
+        width: 300px;
+        background-color: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .video-card:hover { transform: scale(1.03); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    .thumbnail { width: 100%; height: 170px; object-fit: cover; }
+
+    .video-info {
+        display: flex;
+        padding: 10px;
+    }
+    .video-info img {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+    .video-text { flex: 1; }
+    .video-title { font-weight: 500; font-size: 16px; margin-bottom: 5px; line-height: 1.2; }
+    .video-channel { font-size: 14px; color: #555; }
+    .video-views { font-size: 12px; color: #888; }
+
+    /* Responsive */
+    @media screen and (max-width: 1024px) { .video-card { width: 45%; } .sidebar { width: 200px; } .main { margin-left: 200px; } }
+    @media screen and (max-width: 768px) { .video-card { width: 100%; } .sidebar { display: none; } .main { margin-left: 0; } }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><i class="fa-brands fa-youtube"></i> YouTube</div>
+    <div class="search-bar">
+        <input type="text" placeholder="Tìm kiếm">
+        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+    <div class="header-icons">
+        <i class="fa-solid fa-video"></i>
+        <i class="fa-solid fa-bell"></i>
+        <i class="fa-solid fa-user-circle"></i>
+    </div>
+</header>
+
+<div class="container">
+    <div class="sidebar">
+        <a href="#"><i class="fa-solid fa-house"></i>&nbsp;&nbsp;Trang chủ</a>
+        <a href="#"><i class="fa-solid fa-compass"></i>&nbsp;&nbsp;Khám phá</a>
+        <a href="#"><i class="fa-solid fa-circle-play"></i>&nbsp;&nbsp;Đăng ký</a>
+        <a href="#"><i class="fa-solid fa-clock-rotate-left"></i>&nbsp;&nbsp;Lịch sử</a>
+        <a href="#"><i class="fa-solid fa-fire"></i>&nbsp;&nbsp;Thịnh hành</a>
+    </div>
+
+    <div class="main">
+        <div class="video-grid">
+            <!-- Video 1 -->
+            <div class="video-card">
+                <img class="thumbnail" src="https://i.imgur.com/5Xqg6Fp.png" alt="Video 1">
+                <div class="video-info">
+                    <img src="https://i.imgur.com/5Xqg6Fp.png" alt="Avatar">
+                    <div class="video-text">
+                        <p class="video-title">Hành trình tôi phá đảo world 34 tựa game anime eternal phần 6</p>
+                        <p class="video-channel">Chiến MG</p>
+                        <p class="video-views">292 lượt xem · 3 giờ trước</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-card">
+                <img class="thumbnail" src="https://i.imgur.com/66503e09-97e7-463e-ba55-f35c7ac7a421.png" alt="Video 2">
+                <div class="video-info">
+                    <img src="https://i.imgur.com/66503e09-97e7-463e-ba55-f35c7ac7a421.png" alt="Avatar">
+                    <div class="video-text">
+                        <p class="video-title">ALL IN ONE | Sát Thủ Thần Cấp Ta Mạnh Hơn Cả Dũng Sĩ Huyền Thoại</p>
+                        <p class="video-channel">Ka Din Anime</p>
+                        <p class="video-views">80 N lượt xem · 2 ngày trước</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="video-card">
+                <img class="thumbnail" src="https://i.imgur.com/Ju8lOa0.png" alt="Video 3">
+                <div class="video-info">
+                    <img src="https://i.imgur.com/Ju8lOa0.png" alt="Avatar">
+                    <div class="video-text">
+                        <p class="video-title">Thám Tử Lừng Danh Conan - Tập 1002</p>
+                        <p class="video-channel">Pops Anime</p>
+                        <p class="video-views">1 ngày trước</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

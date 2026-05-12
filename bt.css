@@ -1,0 +1,12 @@
+p{
+	fornt-variant: small-caps;
+	font-weight: normal;
+	background:cyan;}
+img{
+	width:300px;
+	opacity:40%;
+border-radius:50%;}
+img:hover{
+	width:200px;
+opacity::30%;
+border-radius:50%}

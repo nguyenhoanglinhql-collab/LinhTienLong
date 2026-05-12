@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Cờ Vua 2 Người</title>
+<style>
+body {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#eee;
+    font-family:Arial;
+}
+
+#board {
+    display:grid;
+    grid-template-columns:repeat(8,60px);
+    border:3px solid #333;
+}
+
+.cell {
+    width:60px;
+    height:60px;
+    font-size:40px;
+    text-align:center;
+    line-height:60px;
+    cursor:pointer;
+    user-select:none;
+}
+
+.white { background:#f0d9b5; }
+.black { background:#b58863; }
+
+.selected { outline:3px solid red; }
+</style>
+</head>
+
+<body>
+
+<div id="board"></div>
+
+<script>
+const board = document.getElementById("board");
+
+const piecesInitial = [
+"♜","♞","♝","♛","♚","♝","♞","♜",
+"♟","♟","♟","♟","♟","♟","♟","♟",
+"","","","","","","","",
+"","","","","","","","",
+"","","","","","","","",
+"","","","","","","","",
+"♙","♙","♙","♙","♙","♙","♙","♙",
+"♖","♘","♗","♕","♔","♗","♘","♖"
+];
+
+const boardCells = [];
+let selectedCell = null;
+
+function createBoard(){
+    for(let i=0;i<64;i++){
+        const cell = document.createElement("div");
+        const r = Math.floor(i/8), c = i%8;
+        cell.className = "cell " + ((r+c)%2 ? "black":"white");
+        cell.textContent = piecesInitial[i];
+        cell.dataset.row = r;
+        cell.dataset.col = c;
+        cell.onclick = ()=>selectCell(cell);
+        board.appendChild(cell);
+        boardCells.push(cell);
+    }
+}
+
+// Kiểm tra di chuyển hợp lệ (cơ bản, chỉ theo từng quân)
+function isMoveValid(piece, fromRow, fromCol, toRow, toCol, target){
+    const dr = toRow - fromRow;
+    const dc = toCol - fromCol;
+
+    // Ko di chuyển
+    if(dr===0 && dc===0) return false;
+
+    switch(piece){
+        case "♙": // tốt trắng
+            if(dc===0 && dr===-1 && target==="") return t

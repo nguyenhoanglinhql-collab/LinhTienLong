@@ -1,0 +1,21 @@
+.container
+{
+	height:100%;
+	background-color:aquamarine;
+}
+#a,#b,#c,#d
+{
+	height:200px;
+}
+#a{
+background-color:blue;}
+#b{
+	background-color:red;
+}
+#c{
+	background-color:green;
+}
+#d{
+	background-color:black;
+}
+	

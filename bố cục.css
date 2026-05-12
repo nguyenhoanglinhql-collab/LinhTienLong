@@ -1,0 +1,84 @@
+body{
+	width:90%;
+	margin: 0px auto 0px auto;
+	}
+header{
+	background-color: green;
+	width: 100%;
+	height: 200px;
+}
+section{
+	width:100%;
+	height:200px;
+}
+#hang1{
+	display: flex
+}
+#hang1 div{
+	height:200px;
+	width:50%;
+}
+#cot11{
+	background-color:blue
+}
+#cot21{
+	background-color:yellow
+}
+#hang2{
+	display: flex
+}
+#hang2 div{
+	height:200px;
+	width:50%;
+}
+#cot12{
+	background-color:orange
+}
+#cot22{
+	background-color:#361836
+}
+#cot32{
+	background-color: #2203ff
+}
+div{
+	width:200px;
+height:200px;}
+#a{
+	background-color:blue;
+}
+#b{
+	background-color:yellow;
+	position:absolute;
+	left :50px;
+}
+#c{
+background-color:red;}
+li{
+	padding-left:30px;
+	padding-right:30px;
+	list-style: none;
+}
+#muccon{
+	display:none;
+}
+#muccha:hover #muccon{
+	display:block;
+}
+@media only screen and (max-width:800px) and (min-width:600px)
+{ 
+	#banner{
+		background-color: cyan;
+	}
+	#hang1 div
+	{
+		height:100px;
+		width:100%;
+	}
+	#hang1{
+		display:block;
+}}
+@media only screen and (max-width:599px)
+{
+	#banner{
+		background-color: red;
+}}
